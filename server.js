@@ -5,7 +5,7 @@ const rateLimit = require("express-rate-limit");
 const nodemailer = require("nodemailer");
 const path = require("path");
 
-const app = express();
+const app = express();app.use(express.static("public"));
 app.use(helmet({ contentSecurityPolicy: false }));
 app.use(express.json({ limit: "12kb" }));
 app.use(express.static(path.join(__dirname, "public")));
